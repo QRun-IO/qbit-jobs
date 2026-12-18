@@ -13,6 +13,9 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Build 0.1.0-RC.6 locally with QQQ 4.3.0-RC.1 and `qbit-build-parent` 3.0.0-RC.1. Keep both Checkstyle checks and run Gitea verification with publishing disabled.
+- Use the shared BOM for the demo and update the build helper plugin to 3.6.1.
+
 - Built on QQQ 4.1.0-RC.7; stand-ins removed.
 
 ### Added

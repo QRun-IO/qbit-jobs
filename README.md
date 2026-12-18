@@ -1,5 +1,7 @@
 # QBit Jobs
 
+**Local candidate** 0.1.0-RC.6 uses Java 21 and QQQ 4.3.0-RC.1 through `qbit-build-parent` 3.0.0-RC.1. Install the candidate locally to use the example dependency. The pinned Gitea workflow runs verification with publishing disabled.
+
 The Jobs app for QQQ durable background jobs. Its home dashboard shows live progress, throughput,
 failures, workers and 30 days of history. It adds progress panels and child lists on the job record,
 declares the failure, stall and effect-review alert types, and purges old jobs. The durable job kernel itself
@@ -8,7 +10,7 @@ from QRun-IO/qqq `docs/specs/DURABLE-JOBS-AND-ASSISTED-BULK-LOAD.md`.
 
 ## Requirements
 - Java 21.
-- QQQ 4.1.0-RC.7 or later with durable jobs enabled: `DurableJobsMetaDataProvider.defineAll(...)` and
+- QQQ 4.3.0-RC.1 with durable jobs enabled: `DurableJobsMetaDataProvider.defineAll(...)` and
   `DurableJobsMetaData` on the instance.
 - A storage table for chunk objects and uploads, which should be object storage (S3).
 
@@ -17,7 +19,7 @@ from QRun-IO/qqq `docs/specs/DURABLE-JOBS-AND-ASSISTED-BULK-LOAD.md`.
 <dependency>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-jobs</artifactId>
-   <version>0.1.0</version>
+   <version>0.1.0-RC.6</version>
 </dependency>
 ```
 ```java
@@ -80,8 +82,8 @@ With no parent configured, Jobs remains a top-level app. Placement does not gran
 ./mvnw -o verify    # tests, checkstyle (main and test sources), JaCoCo gate
 ```
 
-The local demo server (`src/demo/java`, used for the screenshots) uses released QQQ
-4.1.0-RC.7 through the `demo` profile; no locally installed kernel build is needed.
+The local demo server (`src/demo/java`, used for the screenshots) uses the same QQQ
+4.3.0-RC.1 dependencies as the main build. Cache the demo dependencies before running offline.
 ```bash
 ./mvnw -o -Pdemo test-compile exec:java -Dexec.classpathScope=test -Dexec.mainClass=com.kingsrook.qbits.jobs.demo.JobsDemoServer
 # then open http://localhost:8000/app/jobs
@@ -128,3 +130,12 @@ group (Sent, Pending, Failed, Needs review) when the job has effects.
 
 ## License
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `bash ./mvnw -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-jobs:0.1.0-RC.6` to a test application. The entry point is `com.kingsrook.qbits.jobs.JobsQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

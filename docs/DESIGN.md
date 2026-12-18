@@ -4,7 +4,7 @@ The approved design is QRun-IO/qqq `docs/specs/DURABLE-JOBS-AND-ASSISTED-BULK-LO
 and phase 4. Owner decisions: all of that spec's recommendations are accepted (2026-10-12/13).
 
 **Split of responsibilities.**
-- **Core** (QQQ 4.1.x) owns the durable job kernel: the `jobs_*` tables
+- **Core** (QQQ 4.3.0-RC.1) owns the durable job kernel: the `jobs_*` tables
   (`DurableJobsMetaDataProvider.defineAll`), leases, the per-pod runtime, the plans, the control
   processes (record actions), uploads, realtime events, alerts and notifications. Without this qbit,
   jobs still run and the tables still have standard screens.
@@ -25,8 +25,8 @@ and phase 4. Owner decisions: all of that spec's recommendations are accepted (2
 
 ## Progress and log adoption (core RC.8)
 
-Implements sections 2 and 7 of core `JOB-PROGRESS-AND-JOBS-TRAY.md`. The default
-BOM is 4.1.0-RC.8; local verification uses `-Dqqq.snapshot.version=4.1.0-SNAPSHOT`.
+Implements sections 2 and 7 of core `JOB-PROGRESS-AND-JOBS-TRAY.md`. The parent
+supplies the 4.3.0-RC.1 BOM for local verification.
 Optional names remain in `JobsCoreContract` without importing `core.jobs`.
 
 - Home and Live Progress prefer nullable `percentDone`, including explicit zero,
@@ -103,8 +103,7 @@ Optional names remain in `JobsCoreContract` without importing `core.jobs`.
 these to qqq-esb, qbit-quick-search and qbit-data-analysis.
 
 ## Dependencies
-Requires QQQ 4.1.0-RC.8 or later (job progress and `jobs_log`). The default `qqq-snapshot` profile and the opt-in
-`demo` profile both use released RC.8. Core provides table metadata, joins, possible
+The normal build and opt-in `demo` profile both inherit QQQ 4.3.0-RC.1 from the parent. Core provides table metadata, joins, possible
 values, session security, signal identifiers and storage deletion. The qbit declares
 the alert types and retains only field names that core does not export.
-The demo server under `src/demo/java` uses the same released kernel.
+The demo server under `src/demo/java` uses the same kernel.

@@ -66,10 +66,8 @@ and the memory backend. No Docker or external services. Do not commit in this sa
 
 ## Dependencies
 
-Parent `com.kingsrook:qbit-build-parent:2.0.0`; QQQ 4.1.0-RC.7 or later is required.
-The default `qqq-snapshot` profile imports released core BOM `4.1.0-RC.7`.
-The opt-in `demo` profile uses the same release, adds `src/demo/java` and test
-RDBMS/Javalin/H2 dependencies for the demo server.
+Java 21 and `com.kingsrook:qbit-build-parent:3.0.0-RC.1`. The parent imports the QQQ 4.3.0-RC.1 BOM.
+The `demo` profile adds `src/demo/java` and test dependencies for RDBMS, Javalin, the frontend and H2.
 
 ## Release flow
 
