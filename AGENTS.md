@@ -1,77 +1,27 @@
-# AGENTS.md
+# qbit-jobs
 
-This file provides guidance to Codex when working with this repository.
+Level: Installed by others
 
-## Project overview
+## Before editing
 
-QBit Jobs is the typed Jobs dashboard, record panels, alert declarations and retention
-process for QQQ durable jobs. Read `docs/DESIGN.md` and `README.md` first. Core owns
-all seven `jobs_*` tables and control actions. This qbit adds no tables and no client UI.
+Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_STYLE.md](CODE_STYLE.md) for setup and conventions on this branch.
+Apply the existing project instructions in [AGENT-NOTES.md](AGENT-NOTES.md) and [CLAUDE-NOTES.md](CLAUDE-NOTES.md).
+Edit the notes when project rules change. Keep `CLAUDE.md` as the single `@AGENTS.md` import.
+For vulnerability reports, follow [SECURITY.md](SECURITY.md).
 
-## Build commands
+## Where to work
 
-Java 21; always use the wrapper and offline mode in this workspace:
+Start in `src/`. Check dependencies and build plugins in `pom.xml`.
+Use `checkstyle/` for style rules.
+Review `docs/` when changing public behavior or configuration.
+Check downstream compatibility before changing a public interface or a managed dependency.
 
-```bash
-./mvnw -o compile
-./mvnw -o test
-./mvnw -o test -Dtest=JobsWidgetRendererTest
-./mvnw -o verify
-./mvnw -o -Pdemo test-compile
-```
+## Checks
 
-Windows: `./mvnw.cmd -o ...`. Verify enforces checkstyle on main/test sources and
-JaCoCo >=70% instructions, >=90% classes. Default tests use JUnit 5, AssertJ, MOCK auth
-and the memory backend. No Docker or external services. Do not commit in this sandbox.
+Run `./mvnw verify` from the Maven project root.
+Update `CHANGELOG.md` for user-visible changes.
+Run `git diff --check` and report failed or skipped checks, including any missing prerequisites.
 
-## Architecture by package
+## Differences
 
-- `com.kingsrook.qbits.jobs`: `JobsQBitProducer` registers the app and metadata directly;
-  `JobsQBitConfig` supplies validated host settings; `JobsCoreContract` references core identifiers
-  and field names; core `DurableJobsSecurity` derives owner/admin session keys; `JobsIntegrations`
-  supplies opt-in ESB, Quick Search and Data Analysis table lists.
-- `widgets`: `JobsWidgetRenderer` dispatches the eight home/record panels;
-  `JobsChartData` provides typed stacked bars; `JobsChildRecordListRenderer` ensures
-  session keys before delegating to core's child-list renderer.
-- `processes`: `JobsPurgeFinishedStep` performs retention with 200-row keyset batches;
-  `JobsStorage` uses core storage actions and durable jobs metadata.
-- Tests: `BaseJobsTest` uses core `DurableJobsMetaDataProvider` and `DurableJobsMetaData`,
-  plus producer, renderer, security and retention suites. Memory storage verifies real
-  object deletion; a recording storage seam exercises failures and retries.
-
-## Invariants
-
-- Navigation contains only `jobs_job`. Processes are hidden, with plain labels.
-- Query dashboard and record data in the current viewer's session through core actions.
-  Never elevate a renderer. Apply missing jobs session keys before any read; owner locks
-  and joined child locks are core's responsibility. Workers require exact `jobs_admin`.
-- Only retention uses a system session, after authorization, and restores its caller.
-- Runtime code reads/writes no filesystem files. Version comes from a packaged resource.
-  Storage operations use core StorageAction. Never replace object storage with temp files.
-- Delete row errors/events/chunks/uploads before jobs. Purge only old terminal jobs.
-  Input-only cleanup requires COMPLETED and exactly zero failures. Clear a reference
-  only after successful deletion. Storage errors fail the run for retry.
-- Typed widgets only; no HTML markup. Group table information into a few flexible
-  columns, without fixed widths. Child lists use core's builder and record id parameter.
-- Keep config instance-local. No static config, sessions, data caches or tables.
-
-## Naming and code style
-
-- Package `com.kingsrook.qbits.jobs`; qbit `com.kingsrook.qbits:qbit-jobs`, namespace `jobs`.
-- Widgets `jobsHome*` / `jobsJob*`; process `jobsPurgeFinished`; app name configurable.
-- All core table/field/status/join/security/alert names belong in `JobsCoreContract`.
-- Three-space indentation, braces on new lines, `return (x);`, flower-box Javadoc on
-  every class/method, fluent `withX` setters and the Kingsrook Apache license header.
-- Enforce the repository's `checkstyle/config.xml`; do not weaken gates to pass builds.
-
-## Dependencies
-
-Java 21 and `com.kingsrook:qbit-build-parent:3.0.0-RC.1`. The parent imports the QQQ 4.3.0-RC.1 BOM.
-The `demo` profile adds `src/demo/java` and test dependencies for RDBMS, Javalin, the frontend and H2.
-
-## Release flow
-
-CircleCI uses `kingsrook/qqq-orb@0.6.8`: feature branches test; `develop` publishes
-SNAPSHOTs; `release/*` publishes RCs; `v*` tags publish stable releases. The GitHub
-release-candidate workflow follows the repository standard. Publishing requires explicit
-owner authorization. Update CHANGELOG before a release; do not change another repository from this workspace.
+Check `.gitea/workflows/` and `.github/workflows/` separately before changing automation.
